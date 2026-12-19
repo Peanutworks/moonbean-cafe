@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Porsche model atlas</title>
+<meta name="claude:search" content="A dark blue atlas of every Porsche road car family and generation, from the 356 to the Taycan, plus landmark race cars. Each generation and each version has a side-profile illustration beside it, and a search box filters versions by name. Like a car encyclopedia or model-history catalog.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#061630;--bg2:#0a2149;--card:#0d2958;--line:#1b3f7a;--ink:#eef3ff;--mut:#a9bde0;--acc:#e0102a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+header.band{background:linear-gradient(180deg,#0b2a5e,var(--bg));padding-bottom:16px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:center}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:700;font-stretch:118%;margin:0 0 14px}
+.hero p{color:var(--mut);max-width:34em;margin:0 0 18px}
+.hero svg{width:100%;height:auto}
+.stat{font-stretch:110%;font-size:17px}.stat b{font-size:28px;color:#fff;margin-right:4px}
+.stat span{margin-right:22px;white-space:nowrap}
+nav{position:sticky;top:0;z-index:5;background:rgba(6,22,48,.94);border-block:1px solid var(--line);backdrop-filter:blur(6px)}
+nav .in{display:flex;gap:12px;align-items:center;padding:8px max(5vw,16px)}
+.scroll{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+.scroll a{flex:none;color:var(--mut);text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px;min-height:44px;display:flex;align-items:center}
+.scroll a:hover,.scroll a:focus-visible{background:var(--bg2);color:#fff}
+input{font:16px Archivo,sans-serif;background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:44px;width:min(260px,40vw)}
+input:focus-visible,a:focus-visible{outline:2px solid #7fb3ff;outline-offset:2px}
+section.fam{border-top:1px solid var(--line)}
+section.fam:nth-of-type(even){background:var(--bg2)}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.05;font-stretch:120%;font-weight:700;margin:0 0 6px}
+.fam>.in>p{color:var(--mut);margin:0 0 26px;max-width:62ch}
+.gen{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(14px,2vw,24px);margin-bottom:22px}
+.gh{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px;align-items:center;margin-bottom:16px}
+.gh svg{width:100%;height:auto;background:radial-gradient(ellipse at 50% 80%,#164082,transparent 70%);border-radius:12px}
+h3{font-size:clamp(22px,2.6vw,30px);line-height:1.1;font-stretch:115%;margin:0 0 4px}
+.yr{color:#fff;font-weight:600;font-stretch:110%}.yr i{font-style:normal;color:var(--acc);margin-left:10px}
+.gh p{color:var(--mut);margin:6px 0 0}
+.vs{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.v{display:flex;flex-direction:column;background:#0a2350;border:1px solid #173a74;border-radius:12px;padding:8px 10px 10px}
+.v svg{width:100%;height:auto}
+.v b{font-weight:600;font-size:15px;line-height:1.25}
+.v span{color:var(--mut);font-size:13px}
+.hide{display:none!important}
+#none{color:var(--mut);text-align:center}
+footer{color:var(--mut);font-size:14px}
+@media(max-width:720px){.hero,.gh{grid-template-columns:minmax(0,1fr)}.gh svg{max-width:420px}input{width:44vw}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9cc4ff"/><stop offset="1" stop-color="#0c1a33"/></linearGradient>
+<radialGradient id="rim"><stop offset="0" stop-color="#e9eef5"/><stop offset="1" stop-color="#7d8898"/></radialGradient>
+</defs></svg>
+
+<header class="band"><div class="in hero">
+<div>
+<h1>Every Porsche, from the 356 to the Taycan</h1>
+<p>Each model family, each generation and every version that went on sale, set out in order with a side profile of the car beside it. Landmark race cars close the list.</p>
+<div class="stat" id="stat"></div>
+</div>
+<div id="heroCar"></div>
+</div></header>
+
+<nav><div class="in"><div class="scroll" id="links"></div><input id="q" type="search" placeholder="Find a version, e.g. GT3 RS" aria-label="Find a version"></div></nav>
+
+<main id="main"></main>
+<p id="none" class="band hide">No version matches that search.</p>
+
+<footer class="band"><div class="in">Drawings are illustrated side profiles of each body style, not photographs; colours are typical factory paints. Years are model years of production. Race cars are a selection of landmark entries, not every competition variant.</div></footer>
+
+<script>
+{
+const SH={
+air911:{b:'M20,76 L18,62 C20,54 30,48 44,44 C64,34 86,28 108,27 C124,27 134,32 148,44 L196,50 C210,52 220,56 222,64 L222,76 Z',g:'M62,44 C78,34 94,31 108,31 C120,31 128,35 140,44 Z',w:[60,176],r:14,a:[34,47],h:[210,55],t:[19,60],cut:45,ws:'M140,46 L128,35 L132,35 L148,46 Z'},
+water911:{b:'M18,76 L16,62 C18,54 28,49 42,46 C62,36 84,29 108,28 C126,28 138,33 152,44 L200,50 C214,52 222,57 224,65 L224,76 Z',g:'M64,45 C80,35 96,32 110,32 C124,32 132,36 144,44 Z',w:[60,180],r:15,a:[32,48],h:[212,55],t:[17,60],cut:46,ws:'M144,46 L132,35 L136,35 L152,46 Z'},
+s356:{b:'M24,76 L22,64 C22,54 32,48 50,46 C66,34 88,29 110,29 C128,29 140,36 152,46 C176,48 204,50 214,58 C220,64 220,72 218,76 Z',g:'M70,46 C84,37 98,34 112,34 C126,34 134,39 142,46 Z',w:[62,172],r:13,a:[36,48],h:[206,53],t:[23,62],cut:47,ws:'M142,48 L136,40 L140,40 L150,48 Z'},
+spyder:{b:'M22,76 L20,66 C22,58 34,54 54,54 L92,54 C96,48 106,48 110,54 L140,54 L152,54 C178,55 206,58 216,64 C220,68 220,73 218,76 Z',g:'M142,54 L148,46 L151,46 L150,54 Z',w:[60,172],r:12,a:[34,55],h:[206,60],t:[21,64]},
+racer:{b:'M10,76 L12,58 C24,54 34,52 44,50 C70,40 96,36 118,36 C136,36 148,42 160,50 C190,56 214,62 228,70 L228,76 Z',g:'M98,41 C110,38 126,38 138,41 L150,49 L102,49 Z',w:[56,186],r:14,a:[24,54],h:[218,66],t:[11,60]},
+trans:{b:'M20,76 L18,62 C20,56 26,52 40,50 L60,46 C80,34 100,30 116,30 C126,30 132,32 138,36 L156,47 C186,50 210,54 222,60 L224,76 Z',g:'M62,46 C80,36 98,33 114,33 C124,33 130,35 134,38 L146,46 Z',w:[58,182],r:14,a:[40,49],h:[216,60],t:[19,60]},
+s928:{b:'M20,76 L18,64 C18,54 30,46 50,42 C76,32 100,28 120,29 C134,30 144,36 156,46 C186,49 212,54 222,62 L222,76 Z',g:'M60,42 C80,34 102,32 118,33 C130,34 138,38 146,45 Z',w:[60,180],r:14,a:[34,48],h:[214,58],t:[19,62]},
+s914:{b:'M20,76 L20,58 L48,54 L86,52 L96,38 L140,38 L156,52 C190,54 212,56 222,60 L224,76 Z',g:'M99,41 L118,41 L118,52 L90,52 Z M122,41 L138,41 L150,52 L122,52 Z',w:[58,178],r:13,a:[34,55],h:[214,60],t:[20,60]},
+mid:{b:'M20,76 L18,62 C20,56 30,52 44,50 C62,46 78,40 92,34 C106,28 124,27 136,30 C146,33 154,40 162,47 C190,50 214,54 222,60 L222,76 Z',g:'M90,40 C104,32 120,31 134,33 C142,36 148,41 154,47 L88,47 Z',w:[60,178],r:14,a:[34,51],h:[212,58],t:[19,60]},
+roadster:{b:'M20,76 L18,62 C20,56 30,52 46,51 L92,51 C96,45 106,45 110,50 L136,50 L150,49 C188,50 214,54 222,60 L222,76 Z',g:'M136,50 L142,41 L146,41 L152,49 Z',w:[60,178],r:14,a:[34,52],h:[212,58],t:[19,60]},
+hyper:{b:'M14,76 L12,62 C16,56 30,52 50,50 L84,48 C96,40 112,38 124,40 L142,40 L156,50 C188,54 214,60 228,66 L228,76 Z',g:'M124,42 L140,42 L152,50 L118,50 Z',w:[56,186],r:15,a:[30,51],h:[218,63],t:[13,62]},
+suv:{b:'M16,76 L16,52 C18,46 24,40 40,38 L70,22 C90,20 120,20 138,22 L168,38 C196,40 216,44 222,52 L224,76 Z',g:'M48,38 L74,26 L104,26 L104,38 Z M108,38 L108,26 L136,26 L160,38 Z',w:[56,184],r:16,a:[0,0],h:[212,46],t:[17,48]},
+suvc:{b:'M16,76 L16,54 C18,46 26,42 40,40 C60,28 84,22 110,22 L140,24 L168,38 C196,40 216,44 222,52 L224,76 Z',g:'M50,40 C66,30 86,26 106,26 L106,39 Z M110,26 L138,28 L160,39 L110,39 Z',w:[56,184],r:16,a:[28,44],h:[212,46],t:[17,50]},
+sedan:{b:'M14,76 L14,58 C16,50 26,46 42,44 C64,30 90,26 116,26 C134,26 148,32 160,42 C190,45 216,50 222,58 L224,76 Z',g:'M52,44 C68,34 86,30 104,30 L104,43 Z M108,30 C130,30 142,35 152,43 L108,43 Z',w:[56,182],r:15,a:[26,47],h:[212,52],t:[15,54]},
+taycan:{b:'M14,76 L14,60 C16,54 26,50 42,48 C66,34 92,29 118,29 C136,29 150,35 162,45 C192,48 216,53 222,60 L224,76 Z',g:'M52,47 C70,36 88,33 106,33 L106,46 Z M110,33 C132,33 144,38 154,46 L110,46 Z',w:[56,182],r:15,a:[28,50],h:[214,55],t:[15,56]},
+wagon:{b:'M14,76 L14,52 C16,46 22,42 32,40 C50,30 80,27 116,27 C134,27 148,33 160,43 C190,46 216,51 222,58 L224,76 Z',g:'M38,42 C54,33 76,31 100,31 L100,43 Z M104,31 C128,31 142,36 152,43 L104,43 Z',w:[56,182],r:15,a:[0,0],h:[212,52],t:[15,50]}
+};
+const PAL=['#d5001c','#f2c500','#00a3e0','#c3c8cf','#e4e0d4','#2449d6','#f5f5f3','#ff6a13','#5d6670','#8c1d2c','#3b8fd1','#9aa3ad'];
+const hash=s=>[...s].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let n=0;
+function wing(t,ax,ay,c){
+ if(t==='d')return `<path d="M${ax-8},${ay+6} L${ax+12},${ay-3} L${ax+16},${ay+1} Z" fill="${c}"/>`;
+ if(t==='w')return `<path d="M${ax-8},${ay+4} L${ax-6},${ay-5} L${ax+24},${ay-7} L${ax+22},${ay} Z" fill="${c}"/><path d="M${ax-6},${ay-5} L${ax+24},${ay-7}" stroke="#111" stroke-width="1.2"/>`;
+ const h=t==='r'?20:13,L=t==='r'?40:32;
+ return `<path d="M${ax+4},${ay+1} L${ax+6},${ay-h} M${ax+18},${ay-1} L${ax+18},${ay-h}" stroke="#15181e" stroke-width="2.2"/><path d="M${ax-8},${ay-h} L${ax-8+L},${ay-h-3} L${ax-8+L},${ay-h+2} L${ax-8},${ay-h+4} Z" fill="#15181e"/>`;
+}
+function car(s,f,c,label){
+ const S=SH[s],r=S.r,cy=86-r,id='k'+(n++);
+ const open=f.includes('o')&&S.cut;
+ const wt=(f.match(/[dwgr]/)||[])[0];
+ let o=`<svg viewBox="0 0 240 96" role="img" aria-label="${esc(label)}">`;
+ if(open)o+=`<clipPath id="${id}"><rect x="0" y="${S.cut}" width="240" height="60"/></clipPath>`;
+ o+=`<ellipse cx="120" cy="87" rx="108" ry="4" fill="#000" opacity=".4"/>`;
+ o+=`<g${open?` clip-path="url(#${id})"`:''}><path d="${S.b}" fill="${c}"/><path d="${S.b}" fill="url(#sheen)"/></g>`;
+ if(open)o+=`<path d="${S.ws}" fill="url(#glass)"/><path d="M60,${S.cut} H130" stroke="#0b1222" stroke-width="2"/>`;
+ else o+=`<path d="${S.g}" fill="url(#glass)"/>`;
+ if(wt&&S.a[0])o+=wing(wt,S.a[0],S.a[1],c);
+ o+=`<ellipse cx="${S.h[0]}" cy="${S.h[1]}" rx="4.5" ry="2.6" fill="#f4f7ff"/><rect x="${S.t[0]}" y="${S.t[1]}" width="3" height="5" rx="1" fill="#ff2a3a"/>`;
+ for(const x of S.w)o+=`<circle cx="${x}" cy="${cy}" r="${r+3}" fill="#07101f"/><circle cx="${x}" cy="${cy}" r="${r}" fill="#121419"/><circle cx="${x}" cy="${cy}" r="${r*.62}" fill="url(#rim)"/><circle cx="${x}" cy="${cy}" r="${r*.2}" fill="#4a5361"/>`;
+ return o+'</svg>';
+}
+const OPEN=/Cabriolet|Speedster|Roadster/;
+
+/* Families: [id, name, intro, gens]; gen: [name, years, shape, note, variants, heroFlags]; variant "Name|flags" (d duck, w whale, g GT wing, r big RS wing, o open) */
+const F=[
+['f911','911','The rear-engined sports car Porsche has built without a break since 1964, air-cooled until 1998 and water-cooled since.',[
+ ['911 (original, 901)','1964–1973','air911','The first 911: a 2.0-litre air-cooled flat-six, growing to 2.4 litres by 1972.',['911','911 T','911 E','911 S','911 L','911 Targa','911 S 2.4','Carrera RS 2.7|d','Carrera RSR 2.8|d']],
+ ['911 G-series','1974–1989','air911','Impact bumpers arrive; the Turbo and the 3.2 Carrera define the 1980s.',['911 2.7','911 S','Carrera 2.7|d','Carrera 3.0','911 SC','911 SC Cabriolet','Carrera 3.2','Carrera 3.2 Targa','Carrera 3.2 Cabriolet','Carrera 3.2 Clubsport|w','Turbo 3.0 (930)|w','Turbo 3.3 (930)|w','Turbo Flatnose|w','Speedster (1989)|o']],
+ ['964','1989–1994','air911','85% new parts, the first all-wheel-drive Carrera 4 and a self-raising rear spoiler.',['Carrera 4','Carrera 2','Carrera 2 Targa','Carrera 2 Cabriolet','Carrera RS|d','RS America|w','Carrera RS 3.8|r','Turbo 3.3|w','Turbo 3.6|w','Speedster|o','America Roadster|o','30 Jahre 911']],
+ ['993','1994–1998','air911','The last air-cooled 911, with multi-link rear suspension and a twin-turbo Turbo.',['Carrera','Carrera Cabriolet','Carrera 4','Carrera S','Carrera 4S','Targa','Carrera RS|w','Carrera RS Clubsport|r','Turbo|w','Turbo S|w','GT2|r']],
+ ['996','1997–2005','water911','Water-cooled for the first time, and the start of the GT3 and GT2 road cars.',['Carrera','Carrera Cabriolet','Carrera 4','Carrera 4S','Targa','Turbo|w','Turbo Cabriolet|w','Turbo S|w','GT3|g','GT3 RS|g','GT2|g','40 Jahre 911']],
+ ['997','2004–2012','water911','Round headlights return; direct injection and the PDK gearbox arrive in 2008.',['Carrera','Carrera S','Carrera Cabriolet','Carrera 4','Carrera 4S','Targa 4','Targa 4S','Carrera GTS','Carrera 4 GTS','Turbo|w','Turbo S|w','GT3|g','GT3 RS|g','GT3 RS 4.0|r','GT2|g','GT2 RS|r','Sport Classic|d','Speedster|o','Black Edition']],
+ ['991','2011–2019','water911','Longer wheelbase, more aluminium, and turbocharged Carreras from 2016.',['Carrera','Carrera S','Carrera Cabriolet','Carrera 4','Carrera 4S','Carrera T','Carrera GTS','Carrera 4 GTS','Targa 4','Targa 4S','Targa 4 GTS','Turbo|w','Turbo S|w','Turbo S Exclusive Series|w','GT3|g','GT3 Touring','GT3 RS|r','GT2 RS|r','911 R','Speedster (2019)|o','50 Years Edition']],
+ ['992','2019–today','water911','The current 911, widened throughout; the 992.2 update of 2024 adds the T-Hybrid GTS.',['Carrera','Carrera S','Carrera Cabriolet','Carrera 4','Carrera 4S','Carrera T','Carrera GTS','Carrera 4 GTS','Carrera GTS T-Hybrid','Targa 4','Targa 4S','Targa 4 GTS','Turbo|w','Turbo S|w','Turbo S T-Hybrid|w','Turbo 50 Years|w','GT3|g','GT3 Touring','GT3 RS|r','Sport Classic|d','Dakar|d','S/T']]
+]],
+['f356','356 and early cars','Porsche’s first production car and the lightweight racers built beside it.',[
+ ['356 “No. 1” and Pre-A','1948–1955','s356','Built first in Gmünd, Austria, then in Stuttgart from 1950.',['356 No. 1 Roadster','356 Gmünd Coupé','356 Coupé','356 Cabriolet','356 America Roadster|o']],
+ ['356 A','1955–1959','s356','A curved one-piece windscreen and the four-cam Carrera engine.',['356 A Coupé','356 A Cabriolet','356 A Speedster|o','356 A Convertible D|o','356 A Carrera 1500 GS']],
+ ['356 B','1959–1963','s356','Raised headlights and bumpers; Karmann builds the notchback Hardtop.',['356 B Coupé','356 B Cabriolet','356 B Roadster|o','356 B Hardtop (Karmann)','356 B Carrera 2']],
+ ['356 C','1963–1965','s356','Four-wheel disc brakes; the final 356.',['356 C Coupé','356 C Cabriolet','356 SC','356 Carrera 2']],
+ ['550 Spyder','1953–1956','spyder','A tiny mid-engined roadster with the four-cam engine, built to race.',['550 Spyder','550 A Spyder']],
+ ['718 RSK and RS 60/61','1957–1962','spyder','The 550’s successor, winning at the Targa Florio and Sebring.',['718 RSK','RS 60','RS 61']],
+ ['904 Carrera GTS','1964–1965','racer','A fibreglass-bodied mid-engined coupé, road-legal and race-ready.',['904/4','904/6']],
+ ['912','1965–1969, 1976','air911','The 911 body with the four-cylinder 356 engine; revived as the 912 E for the US.',['912','912 Targa','912 E']]
+]],
+['fmid','Boxster, Cayman and 914','Porsche’s mid-engined two-seaters, open and closed.',[
+ ['914','1969–1976','s914','Built with Volkswagen, with a lift-out targa roof.',['914 1.7','914 1.8','914 2.0','914/6']],
+ ['Boxster (986)','1996–2004','roadster','The car that rescued Porsche in the 1990s.',['Boxster 2.5','Boxster 2.7','Boxster S','550 Spyder 50th Anniversary']],
+ ['Boxster (987)','2004–2012','roadster','Stiffer, bigger engines, and a lightweight Spyder at the end.',['Boxster','Boxster S','Boxster RS 60 Spyder','Boxster Spyder']],
+ ['Boxster (981)','2012–2016','roadster','Longer wheelbase and an electric roof.',['Boxster','Boxster S','Boxster GTS','Boxster Spyder|d']],
+ ['718 Boxster (982)','2016–today','roadster','Turbocharged flat-fours, then a return to the 4.0 flat-six.',['718 Boxster','718 Boxster S','718 Boxster T','718 Boxster GTS 4.0','Boxster 25 Years','718 Spyder|d','718 Spyder RS|d']],
+ ['Cayman (987c)','2005–2012','mid','The Boxster’s coupé twin, with a hatch over the engine.',['Cayman','Cayman S','Cayman R|d']],
+ ['Cayman (981c)','2013–2016','mid','The GT4 brings 911 GT3 parts to the Cayman.',['Cayman','Cayman S','Cayman GTS','Cayman GT4|g']],
+ ['718 Cayman (982c)','2016–today','mid','Ends with the 500 hp GT4 RS.',['718 Cayman','718 Cayman S','718 Cayman T','718 Cayman GTS 4.0','718 Cayman GT4|g','718 Cayman GT4 RS|r']]
+]],
+['ffront','Front-engined coupés','The transaxle era: engine in front, gearbox at the back.',[
+ ['924','1976–1988','trans','The entry Porsche, with a 2.0 four and a glass hatch.',['924','924 Turbo|d','924 Carrera GT|d','924 Carrera GTS|d','924 S']],
+ ['944','1982–1991','trans','Wider arches and Porsche’s own 2.5 four.',['944','944 Turbo|d','944 Turbo S|d','944 S','944 S2','944 S2 Cabriolet']],
+ ['968','1991–1995','trans','The last of the line, with VarioCam and 911-style headlights.',['968','968 Cabriolet','968 CS|d','968 Turbo S|w']],
+ ['928','1977–1995','s928','A V8 grand tourer meant, at first, to replace the 911.',['928','928 S','928 S4','928 GT','928 GTS']]
+]],
+['fsuper','Supercars','Technology flagships built in small numbers.',[
+ ['959','1986–1988','air911','Twin-turbo, all-wheel drive, and the fastest road car of its day.',['959 Komfort|w','959 Sport|w'],'w'],
+ ['Carrera GT','2004–2007','hyper','A carbon-fibre roadster with a 5.7 V10 from a Le Mans project.',['Carrera GT|d'],'d'],
+ ['918 Spyder','2013–2015','hyper','Plug-in hybrid V8 hypercar; 918 were built.',['918 Spyder|d','918 Spyder Weissach Package|d'],'d']
+]],
+['fsuv','Cayenne and Macan','Porsche’s SUVs, now its best-selling cars.',[
+ ['Cayenne (955)','2002–2006','suv','Porsche’s first SUV, shared with the VW Touareg.',['Cayenne','Cayenne S','Cayenne Turbo','Cayenne Turbo S']],
+ ['Cayenne (957)','2007–2010','suv','Direct-injection engines and the first Cayenne GTS.',['Cayenne','Cayenne Diesel','Cayenne S','Cayenne S Transsyberia','Cayenne GTS','Cayenne Turbo','Cayenne Turbo S']],
+ ['Cayenne (92A)','2010–2017','suv','Lighter, with the first hybrid Cayenne.',['Cayenne','Cayenne Diesel','Cayenne S','Cayenne S Diesel','Cayenne S Hybrid','Cayenne S E-Hybrid','Cayenne GTS','Cayenne Turbo','Cayenne Turbo S']],
+ ['Cayenne (E3)','2017–today','suv','Adds a Coupé body in 2019 and a major update in 2023.',['Cayenne','Cayenne E-Hybrid','Cayenne S','Cayenne S E-Hybrid','Cayenne GTS','Cayenne Turbo','Cayenne Turbo E-Hybrid','Cayenne Turbo S E-Hybrid']],
+ ['Cayenne Coupé (E3)','2019–today','suvc','The E3 with a sloping roof and a fold-out spoiler.',['Cayenne Coupé|d','Cayenne E-Hybrid Coupé|d','Cayenne S Coupé|d','Cayenne GTS Coupé|d','Cayenne Turbo E-Hybrid Coupé|d','Cayenne Turbo GT|w']],
+ ['Cayenne Electric','2025–today','suvc','The all-electric Cayenne on an 800-volt platform.',['Cayenne Electric','Cayenne Turbo Electric']],
+ ['Macan (95B)','2014–2024','suvc','The compact SUV, petrol only after 2018.',['Macan','Macan S','Macan S Diesel','Macan T','Macan GTS','Macan Turbo']],
+ ['Macan Electric','2024–today','suvc','Electric on the PPE platform shared with Audi.',['Macan','Macan 4','Macan 4S','Macan GTS','Macan Turbo']]
+]],
+['f4door','Panamera and Taycan','Four-door Porsches, petrol, hybrid and electric.',[
+ ['Panamera (970)','2009–2016','sedan','The first four-door Porsche, with a fastback hatch.',['Panamera','Panamera 4','Panamera Diesel','Panamera S','Panamera 4S','Panamera S Hybrid','Panamera S E-Hybrid','Panamera GTS','Panamera Turbo','Panamera Turbo S','Panamera Executive']],
+ ['Panamera (971)','2016–2023','sedan','Sleeker roof, a Sport Turismo estate, and plug-in hybrids across the range.',['Panamera','Panamera 4','Panamera 4S','Panamera 4 E-Hybrid','Panamera 4S E-Hybrid','Panamera GTS','Panamera Turbo','Panamera Turbo S','Panamera Turbo S E-Hybrid','Panamera Executive','Panamera Sport Turismo']],
+ ['Panamera (G3)','2023–today','sedan','Third generation with active suspension on hybrids.',['Panamera','Panamera 4','Panamera 4 E-Hybrid','Panamera 4S E-Hybrid','Panamera GTS','Panamera Turbo E-Hybrid','Panamera Turbo S E-Hybrid']],
+ ['Taycan','2019–today','taycan','Porsche’s first electric car; updated in 2024 with more range and power.',['Taycan','Taycan 4','Taycan 4S','Taycan GTS','Taycan Turbo','Taycan Turbo S','Taycan Turbo GT','Taycan Turbo GT Weissach|g']],
+ ['Taycan Cross and Sport Turismo','2021–today','wagon','The Taycan as an estate, raised for gravel in Cross Turismo form.',['Taycan Sport Turismo','Taycan 4S Sport Turismo','Taycan GTS Sport Turismo','Taycan 4 Cross Turismo','Taycan 4S Cross Turismo','Taycan Turbo Cross Turismo','Taycan Turbo S Cross Turismo']]
+]],
+['frace','Landmark race cars','A selection of Porsche’s best-known competition cars.',[
+ ['Sports prototypes, 1966–1971','1966–1971','racer','The cars that won Porsche its first outright Le Mans in 1970.',['906','908','917 K','917 LH','917/30|w']],
+ ['Turbo era','1976–1998','racer','935 and 936 then Group C, where the 956 and 962 dominated.',['935|w','936|w','956|g','962|g','911 GT1|g']],
+ ['Modern prototypes','2005–today','racer','LMP2, hybrid Le Mans winners and today’s LMDh car.',['RS Spyder|g','919 Hybrid|g','963|g']]
+]]
+];
+
+let nf=0,nv=0;const rows=[];
+const html=F.map(([id,name,intro,gens])=>{nf+=gens.length;
+ return `<section class="fam band" id="${id}"><div class="in"><h2>${esc(name)}</h2><p>${esc(intro)}</p>`+gens.map(([g,yr,sh,note,vs,hf])=>{
+  const hc=PAL[hash(g)%PAL.length];
+  const vh=vs.map(v=>{const [nm,fl='']=v.split('|');nv++;rows.push({Family:name,Generation:g,Years:yr,Version:nm});
+   const f=fl+(OPEN.test(nm)?'o':'');
+   return `<div class="v" data-s="${esc((nm+' '+g+' '+name).toLowerCase())}">${car(sh,f,PAL[hash(nm+g)%PAL.length],'Porsche '+nm)}<b>${esc(nm)}</b></div>`}).join('');
+  return `<article class="gen"><div class="gh">${car(sh,hf||'',hc,'Porsche '+g)}<div><h3>${esc(g)}</h3><div class="yr">${esc(yr)}<i>${vs.length} version${vs.length>1?'s':''}</i></div><p>${esc(note)}</p></div></div><div class="vs">${vh}</div></article>`}).join('')+'</div></section>'}).join('');
+document.getElementById('main').innerHTML=html;
+document.getElementById('links').innerHTML=F.map(f=>`<a href="#${f[0]}">${esc(f[1])}</a>`).join('');
+document.getElementById('stat').innerHTML=`<span><b>${nf}</b>generations</span><span><b>${nv}</b>versions</span>`;
+document.getElementById('heroCar').innerHTML=car('water911','r','#d5001c','Porsche 911 GT3 RS');
+
+const q=document.getElementById('q'),vEls=[...document.querySelectorAll('.v')];
+q.addEventListener('input',()=>{const t=q.value.trim().toLowerCase();let any=0;
+ vEls.forEach(e=>e.classList.toggle('hide',!!t&&!e.dataset.s.includes(t)));
+ document.querySelectorAll('.gen').forEach(g=>{const s=!!g.querySelector('.v:not(.hide)');g.classList.toggle('hide',!s);any+=s});
+ document.querySelectorAll('section.fam').forEach(s=>s.classList.toggle('hide',!s.querySelector('.gen:not(.hide)')));
+ document.getElementById('none').classList.toggle('hide',!!any);});
+addEventListener('claude:export',e=>e.detail.setRows('#main',rows));
+}
+</script>
+</body>
+</html>
